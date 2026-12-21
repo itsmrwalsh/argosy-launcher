@@ -279,7 +279,7 @@ class VideoSettingsManager(
         }
 
         val rect = entry.screenRect
-        retroView.backgroundFrameBehind = rect != null
+        retroView.backgroundFrameBehind = !entry.drawnOverGame
         retroView.viewport = if (rect != null) adjustedViewport(rect) else RectF(0f, 0f, 1f, 1f)
         retroView.setBackgroundFrame(bitmap)
     }

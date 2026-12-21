@@ -26,9 +26,10 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
     )
 
     /**
-     * [screenRect] decides how the frame is composited. Null is a cutout bezel: opaque border,
-     * transparent middle, drawn over a full-surface game. Non-null is a plate with no cutout,
-     * drawn behind a game placed at that rect.
+     * [screenRect] places the game: null gives it the whole surface, non-null puts it at that
+     * rect. [drawnOverGame] layers the art: a cutout bezel and an imported overlay sit over the
+     * game and show it through their see-through screen, so the art's rounded glass and tint
+     * stay on top; a plate has no cutout and is drawn behind.
      */
     data class FrameEntry(
         val id: String,
@@ -36,7 +37,8 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
         val platforms: Set<String>,
         val githubPath: String,
         val source: Source = Source.LIBRETRO,
-        val screenRect: ScreenRect? = null
+        val screenRect: ScreenRect? = null,
+        val drawnOverGame: Boolean = screenRect == null
     )
 
     private var installedCache: Set<String>? = null
@@ -464,7 +466,8 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
             emptySet(),
             "",
             Source.CUSTOM,
-            customScreenRect(file)
+            customScreenRect(file),
+            drawnOverGame = true
         )
     }
 
