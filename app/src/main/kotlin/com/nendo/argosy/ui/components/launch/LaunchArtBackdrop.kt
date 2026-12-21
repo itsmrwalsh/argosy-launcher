@@ -10,14 +10,23 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import com.nendo.argosy.ui.common.rememberFileImageModel
 import com.nendo.argosy.ui.theme.LocalArgosyTheme
+import com.nendo.argosy.ui.theme.backdrop.BackdropRole
+import com.nendo.argosy.ui.theme.backdrop.LocalSurfaceBackdrop
+import com.nendo.argosy.ui.theme.backdrop.hidesGameArt
+import com.nendo.argosy.ui.theme.backdrop.surfaceBackdrop
 import com.nendo.argosy.ui.theme.generated.ComponentDefaults
 
 /**
  * The backdrop of a launch, over the launcher and past it: [artPath], the game's art, filling the
- * screen under the hero scrim, or the plain theme backdrop when the game has none.
+ * screen under the hero scrim, or the plain theme backdrop when the game has none. The theme
+ * backdrop also stands in for the art when the player keeps game art off their screens.
  */
 @Composable
 fun LaunchArtBackdrop(artPath: String?, modifier: Modifier = Modifier) {
+    if (LocalSurfaceBackdrop.current.hidesGameArt) {
+        Box(modifier = modifier.fillMaxSize().surfaceBackdrop(BackdropRole.CONTENT))
+        return
+    }
     val background = MaterialTheme.colorScheme.background
     Box(modifier = modifier.fillMaxSize().background(background)) {
         val art = rememberFileImageModel(artPath)
