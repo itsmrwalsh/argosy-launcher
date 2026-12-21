@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CloudSync
-import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.VideogameAsset
 import androidx.compose.material.icons.filled.CollectionsBookmark
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
@@ -38,7 +38,7 @@ import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.VideogameAsset
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
@@ -399,8 +399,8 @@ private fun DrawerBadge(count: Int) {
 }
 
 internal fun getIconForRoute(route: String, filled: Boolean = true): ImageVector = when (route) {
-    Screen.Start.route -> if (filled) Icons.Filled.Dashboard else Icons.Outlined.Dashboard
-    Screen.Home.route -> if (filled) Icons.Filled.Home else Icons.Outlined.Home
+    Screen.Start.route -> if (filled) Icons.Filled.Home else Icons.Outlined.Home
+    Screen.Home.route -> if (filled) Icons.Filled.VideogameAsset else Icons.Outlined.VideogameAsset
     EDIT_HOME_DRAWER_ITEM.route -> if (filled) Icons.Filled.Edit else Icons.Outlined.Edit
     Screen.Social.route -> if (filled) Icons.Filled.Groups else Icons.Outlined.Groups
     Screen.Library.route -> if (filled) Icons.Filled.VideoLibrary else Icons.Outlined.VideoLibrary

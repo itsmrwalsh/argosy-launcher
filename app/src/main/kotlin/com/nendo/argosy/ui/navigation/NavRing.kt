@@ -13,7 +13,7 @@ import com.nendo.argosy.ui.DrawerItem
 object NavRing {
     val PAGES: List<DrawerItem> = listOf(
         DrawerItem(Screen.Start.route, R.string.start_drawer_title),
-        DrawerItem(Screen.Home.route, R.string.ui_drawer_nav_home),
+        DrawerItem(Screen.Home.route, R.string.start_drawer_retro_games),
         DrawerItem(Screen.Social.route, R.string.ui_drawer_nav_social),
         DrawerItem(Screen.QuayPass.route, R.string.ui_drawer_nav_quaypass),
         DrawerItem(Screen.Collections.route, R.string.ui_drawer_nav_collections),

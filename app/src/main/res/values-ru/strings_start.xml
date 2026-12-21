@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="start_drawer_title">Старт</string>
+    <string name="start_drawer_retro_games">Ретро-игры</string>
     <string name="start_retro_title">Ретро-игры</string>
     <string name="start_retro_subtitle">Консоли, портативные и аркадные</string>
     <string name="start_streaming_title">Стриминг</string>
