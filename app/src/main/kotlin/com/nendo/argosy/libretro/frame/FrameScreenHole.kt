@@ -24,7 +24,7 @@ object FrameScreenHole {
         val seeThrough = { x: Int, y: Int -> alphaAt(x, y) < SEE_THROUGH_BELOW }
         if (!seeThrough(width / 2, height / 2)) return null
 
-        val (roughTop, roughBottom) = run(height, width / 2) { y -> seeThrough(width / 2, y) }
+        val (roughTop, roughBottom) = run(height, height / 2) { y -> seeThrough(width / 2, y) }
         val middleY = (roughTop + roughBottom) / 2
         val (left, right) = run(width, width / 2) { x -> seeThrough(x, middleY) }
         val middleX = (left + right) / 2
