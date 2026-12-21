@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CollectionsBookmark
 import androidx.compose.material.icons.filled.Download
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Download
@@ -408,6 +410,7 @@ internal fun getIconForRoute(route: String, filled: Boolean = true): ImageVector
     Screen.SaveSync.route -> if (filled) Icons.Filled.CloudSync else Icons.Outlined.CloudSync
     Screen.Apps.route -> if (filled) Icons.Filled.Apps else Icons.Outlined.Apps
     Screen.Running.route -> if (filled) Icons.Filled.ViewCarousel else Icons.Outlined.ViewCarousel
+    Screen.Moonlight.route -> if (filled) Icons.Filled.Cast else Icons.Outlined.Cast
     Screen.QuayPass.route -> QuayPassIcons.Encounter
     Screen.Settings.route -> if (filled) Icons.Filled.Settings else Icons.Outlined.Settings
     else -> if (filled) Icons.Filled.Apps else Icons.Outlined.Apps

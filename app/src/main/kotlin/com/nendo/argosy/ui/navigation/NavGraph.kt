@@ -29,6 +29,7 @@ import com.nendo.argosy.ui.screens.running.RunningAppsScreen
 import com.nendo.argosy.ui.screens.library.LibraryScreen
 import com.nendo.argosy.ui.screens.media.MediaDetailScreen
 import com.nendo.argosy.ui.screens.media.MediaLibraryScreen
+import com.nendo.argosy.ui.screens.moonlight.MoonlightScreen
 import com.nendo.argosy.ui.screens.music.MUSIC_SETTINGS_SECTION
 import com.nendo.argosy.ui.screens.music.MusicScreen
 import com.nendo.argosy.ui.screens.doodle.DoodleScreen
@@ -275,6 +276,13 @@ fun NavGraph(
 
         composable(route = Screen.Apps.route) {
             AppsScreen(
+                onBack = navigateToDefault,
+                onDrawerToggle = onDrawerToggle
+            )
+        }
+
+        composable(route = Screen.Moonlight.route) {
+            MoonlightScreen(
                 onBack = navigateToDefault,
                 onDrawerToggle = onDrawerToggle
             )

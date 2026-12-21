@@ -11,6 +11,7 @@ private val SHARED_BACKDROP_ROUTES: Set<String> = setOf(
     Screen.SyncMonitor.route,
     Screen.Apps.route,
     Screen.Running.route,
+    Screen.Moonlight.route,
     Screen.Search.ROUTE_WITH_ARGS,
     Screen.Social.route,
     Screen.SocialEventDetail.route,

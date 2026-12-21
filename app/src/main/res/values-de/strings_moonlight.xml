@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="moonlight_drawer_title">Streaming</string>
+    <string name="moonlight_header_title">Streaming</string>
+    <string name="moonlight_searching">PCs im Netzwerk werden gesucht</string>
+    <string name="moonlight_client_missing">Installiere Moonlight oder Artemis, um von einem PC zu streamen</string>
+    <string name="moonlight_status_checking">Wird geprüft</string>
+    <string name="moonlight_status_offline">Offline</string>
+    <string name="moonlight_status_online">Online</string>
+    <string name="moonlight_status_streaming">Spiel läuft</string>
+    <string name="moonlight_action_add_pc">PC hinzufügen</string>
+    <string name="moonlight_add_pc_label">IP-Adresse oder Name</string>
+    <string name="moonlight_add_pc_failed">Unter dieser Adresse hat kein Streaming-PC geantwortet</string>
+    <string name="moonlight_add_game_label">Spielname wie in Moonlight angezeigt</string>
+    <string name="moonlight_dialog_confirm">Hinzufügen</string>
+    <string name="moonlight_hint_options">Optionen</string>
+    <string name="moonlight_menu_open">Öffnen</string>
+    <string name="moonlight_menu_play">Spielen</string>
+    <string name="moonlight_menu_pair">In Moonlight koppeln oder verwalten</string>
+    <string name="moonlight_menu_add_game">Spielverknüpfung hinzufügen</string>
+    <string name="moonlight_menu_remove">Entfernen</string>
+    <string name="moonlight_game_subtitle">Auf %1$s</string>
+    <string name="moonlight_launch_failed">Moonlight konnte nicht geöffnet werden</string>
+</resources>
