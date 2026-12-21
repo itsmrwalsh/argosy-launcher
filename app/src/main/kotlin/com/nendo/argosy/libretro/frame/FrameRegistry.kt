@@ -419,10 +419,7 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
         val entries = getCustomFramesDir().listFiles()
             ?.filter { it.isFile && it.extension.lowercase() == "png" }
             ?.sortedBy { it.name.lowercase() }
-            ?.map {
-                val id = it.nameWithoutExtension
-                FrameEntry(id, id.removePrefix(CUSTOM_ID_PREFIX), emptySet(), "", Source.CUSTOM)
-            }
+            ?.map { customEntry(it) }
             ?: emptyList()
         customCache = entries
         return entries
@@ -454,13 +451,55 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
             }
         }
 
+        screenRecordFor(target).delete()
         invalidateInstalledCache()
-        FrameEntry(id, id.removePrefix(CUSTOM_ID_PREFIX), emptySet(), "", Source.CUSTOM)
+        customEntry(target)
     }
+
+    private fun customEntry(file: File): FrameEntry {
+        val id = file.nameWithoutExtension
+        return FrameEntry(
+            id,
+            id.removePrefix(CUSTOM_ID_PREFIX),
+            emptySet(),
+            "",
+            Source.CUSTOM,
+            customScreenRect(file)
+        )
+    }
+
+    private fun customScreenRect(file: File): ScreenRect? {
+        val record = screenRecordFor(file)
+        if (record.exists()) return FrameScreenHole.decode(record.readText())
+        val rect = measureScreenHole(file)
+        runCatching { record.writeText(FrameScreenHole.encode(rect)) }
+        return rect
+    }
+
+    private fun measureScreenHole(file: File): ScreenRect? {
+        val options = BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }
+        val bitmap = BitmapFactory.decodeFile(file.absolutePath, options) ?: return null
+        return try {
+            if (!bitmap.hasAlpha()) {
+                null
+            } else {
+                FrameScreenHole.find(bitmap.width, bitmap.height) { x, y ->
+                    bitmap.getPixel(x, y) ushr 24
+                }
+            }
+        } finally {
+            bitmap.recycle()
+        }
+    }
+
+    private fun screenRecordFor(file: File): File =
+        File(file.parentFile, "${file.nameWithoutExtension}.$SCREEN_RECORD_EXTENSION")
 
     fun deleteCustomFrame(id: String): Boolean {
         if (!id.startsWith(CUSTOM_ID_PREFIX)) return false
-        val deleted = File(getCustomFramesDir(), "$id.png").delete()
+        val image = File(getCustomFramesDir(), "$id.png")
+        screenRecordFor(image).delete()
+        val deleted = image.delete()
         if (deleted) invalidateInstalledCache()
         return deleted
     }
@@ -564,6 +603,8 @@ class FrameRegistry @Inject constructor(@ApplicationContext private val context:
         private const val TAG = "FrameRegistry"
 
         const val CUSTOM_ID_PREFIX = "custom_"
+
+        private const val SCREEN_RECORD_EXTENSION = "screen"
 
         /**
          * The stored frame override meaning "no frame". A null override means Auto, which picks the
