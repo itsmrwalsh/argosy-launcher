@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.nendo.argosy.data.preferences.BackdropPreset
 import com.nendo.argosy.ui.theme.LocalArgosyTheme
 import com.nendo.argosy.ui.theme.LocalArgosyType
 import androidx.compose.runtime.Composable
@@ -43,20 +44,19 @@ import com.nendo.argosy.ui.screens.home.HomeRowItem
 import com.nendo.argosy.ui.screens.home.HomeTakeoverProgress
 import com.nendo.argosy.ui.screens.home.HomeUiState
 import com.nendo.argosy.ui.theme.backdrop.LocalSurfaceBackdrop
-import com.nendo.argosy.ui.theme.backdrop.drawsLattice
 import com.nendo.argosy.ui.theme.generated.ComponentDefaults
 
 private val Tokens = ComponentDefaults.HomeColumns
 
 /**
  * Whether Columns draws the living backdrop itself, with the orbs answering input. It does while
- * Cover Glow is the player's backdrop. A patterned backdrop shows between and behind the columns,
+ * Cover Glow is the player's backdrop. Any other backdrop shows between and behind the columns,
  * and a backdrop switched off leaves them on the plain canvas.
  */
 @Composable
 fun columnsDrawOwnBackdrop(): Boolean {
     val backdrop = LocalSurfaceBackdrop.current
-    return backdrop.enabled && !backdrop.preset.drawsLattice
+    return backdrop.enabled && backdrop.preset == BackdropPreset.COVER_GLOW
 }
 
 /**

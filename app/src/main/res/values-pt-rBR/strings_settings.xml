@@ -910,7 +910,7 @@
     <!-- Value of that row: the artwork of the game under the cursor. Noun phrase. -->
     <string name="settings_home_screen_background_mode_game_art">Arte do Jogo</string>
     <!-- Value of that row: the repeating theme pattern. Noun. -->
-    <string name="settings_home_screen_background_mode_pattern">Padrão</string>
+    <string name="settings_home_screen_background_mode_pattern">Plano de Fundo</string>
     <!-- Row title. Noun phrase: the picture that comes with a game. -->
     <string name="settings_home_screen_game_artwork_title">Arte do Jogo</string>
     <!-- Second line of that row. -->
@@ -1515,7 +1515,7 @@
     <string name="settings_backdrop_enabled_subtitle">Exibido atrás dos menus e da tela secundária</string>
 
     <!-- Row title. Noun: which repeating shape is drawn. -->
-    <string name="settings_backdrop_preset_title">Padrão</string>
+    <string name="settings_backdrop_preset_title">Estilo</string>
     <!-- Value of that row: small round marks. Noun, plural. -->
     <string name="settings_backdrop_preset_dots">Pontos</string>
     <!-- Value of that row: fine horizontal lines like an old television. Noun, plural. -->
@@ -1527,6 +1527,17 @@
     <!-- Value of that row: console logos. Noun, plural. -->
     <string name="settings_backdrop_preset_platforms">Plataformas</string>
     <string name="settings_backdrop_preset_cover_glow">Brilho da capa</string>
+    <string name="settings_backdrop_preset_plain">Liso</string>
+    <string name="settings_backdrop_preset_accent">Cor do tema</string>
+    <string name="settings_backdrop_preset_midnight">Meia-noite</string>
+    <string name="settings_backdrop_preset_ocean">Oceano</string>
+    <string name="settings_backdrop_preset_emerald">Esmeralda</string>
+    <string name="settings_backdrop_preset_violet">Violeta</string>
+    <string name="settings_backdrop_preset_crimson">Carmesim</string>
+    <string name="settings_backdrop_preset_sunset">Pôr do sol</string>
+    <string name="settings_backdrop_preset_graphite">Grafite</string>
+    <string name="settings_backdrop_game_art_title">Arte do jogo</string>
+    <string name="settings_backdrop_game_art_subtitle">Mostra a arte do jogo selecionado atrás do início, dos detalhes e de telas semelhantes</string>
 
     <!-- Row title. Noun: how closely the pattern is packed. -->
     <string name="settings_backdrop_density_title">Densidade</string>

@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.nendo.argosy.data.preferences.BackdropMotion
+import com.nendo.argosy.data.preferences.BackdropPreset
 import com.nendo.argosy.ui.common.rememberCoverGlowPalette
 import com.nendo.argosy.ui.components.admitsGlassFrame
 import com.nendo.argosy.ui.components.coverGlow
@@ -32,6 +33,7 @@ import com.nendo.argosy.ui.components.glassThrottleIntervalMs
 import com.nendo.argosy.ui.components.materialColor
 import com.nendo.argosy.ui.theme.SurfaceRole
 import com.nendo.argosy.ui.theme.LocalArgosyTheme
+import com.nendo.argosy.ui.theme.hueOf
 import com.nendo.argosy.ui.theme.reducedMotion
 import com.nendo.argosy.ui.theme.generated.ComponentDefaults
 import kotlin.math.PI
@@ -70,10 +72,16 @@ fun Modifier.surfaceBackdrop(role: BackdropRole): Modifier {
     val base = materialColor(SurfaceRole.CANVAS)
     val config = LocalSurfaceBackdrop.current
     if (!config.enabled) return background(base)
-    if (!config.preset.drawsLattice) {
+    val palette = LocalArgosyTheme.current
+    val gradient = remember(config.preset, config.strength, palette.accent, palette.isDark, base) {
+        backdropGradientColors(config.preset, hueOf(palette.accent), base, palette.isDark, config.strength)
+    }
+    if (gradient != null) return backdropGradient(gradient)
+    if (config.preset == BackdropPreset.PLAIN) return background(base)
+    if (config.preset == BackdropPreset.COVER_GLOW) {
         return coverGlow(rememberCoverGlowPalette(), coverGlowIntensity(config.strength, role))
     }
-    val tint = LocalArgosyTheme.current.accent
+    val tint = palette.accent
     val cellSizePx = with(LocalDensity.current) {
         config.cellSize.dp.toPx()
     }

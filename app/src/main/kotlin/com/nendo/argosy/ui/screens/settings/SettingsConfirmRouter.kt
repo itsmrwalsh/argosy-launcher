@@ -61,6 +61,7 @@ import com.nendo.argosy.ui.screens.settings.sections.missingRomItemAtFocusIndex
 import com.nendo.argosy.ui.screens.settings.sections.missingRomsMaxFocusIndex
 import com.nendo.argosy.ui.screens.settings.sections.StorageItem
 import com.nendo.argosy.data.preferences.FontSlot
+import com.nendo.argosy.data.preferences.HomeBackgroundMode
 import com.nendo.argosy.ui.screens.settings.sections.ThemeBackdropItem
 import com.nendo.argosy.ui.screens.settings.sections.ThemeBackdropLayoutState
 import com.nendo.argosy.ui.screens.settings.sections.ThemeFontsItem
@@ -1128,6 +1129,11 @@ private fun routeThemeBackdropConfirm(vm: SettingsViewModel, state: SettingsUiSt
         ThemeBackdropItem.Preset -> {
             vm.requestEnumPicker(ThemeBackdropItem.Preset.key)
             return InputResult.handled(SoundType.OPEN_MODAL)
+        }
+        ThemeBackdropItem.GameArt -> {
+            val showsArt = state.display.homeBackgroundMode == HomeBackgroundMode.GAME_ART
+            vm.setHomeBackgroundMode(if (showsArt) HomeBackgroundMode.PATTERN else HomeBackgroundMode.GAME_ART)
+            return InputResult.handled(SoundType.TOGGLE)
         }
         ThemeBackdropItem.EdgeLines -> {
             vm.requestEnumPicker(ThemeBackdropItem.EdgeLines.key)

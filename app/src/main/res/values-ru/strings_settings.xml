@@ -548,7 +548,7 @@
 
     <string name="settings_home_screen_background_title">Фон</string>
     <string name="settings_home_screen_background_mode_game_art">Арт игры</string>
-    <string name="settings_home_screen_background_mode_pattern">Узор</string>
+    <string name="settings_home_screen_background_mode_pattern">Фон экрана</string>
     <string name="settings_home_screen_game_artwork_title">Арт игры</string>
     <string name="settings_home_screen_game_artwork_subtitle">Использовать обложку игры как фон</string>
     <string name="settings_home_screen_custom_image_title">Своё изображение</string>
@@ -914,13 +914,24 @@
     <string name="settings_backdrop_enabled_title">Фон экрана</string>
     <string name="settings_backdrop_enabled_subtitle">Рисуется за меню и на экране-компаньоне</string>
 
-    <string name="settings_backdrop_preset_title">Узор</string>
+    <string name="settings_backdrop_preset_title">Стиль</string>
     <string name="settings_backdrop_preset_dots">Точки</string>
     <string name="settings_backdrop_preset_scanlines">Строчная развёртка</string>
     <string name="settings_backdrop_preset_hex">Соты</string>
     <string name="settings_backdrop_preset_icon_grid">Сетка иконок</string>
     <string name="settings_backdrop_preset_platforms">Платформы</string>
     <string name="settings_backdrop_preset_cover_glow">Свечение обложки</string>
+    <string name="settings_backdrop_preset_plain">Однотонный</string>
+    <string name="settings_backdrop_preset_accent">Цвет темы</string>
+    <string name="settings_backdrop_preset_midnight">Полночь</string>
+    <string name="settings_backdrop_preset_ocean">Океан</string>
+    <string name="settings_backdrop_preset_emerald">Изумруд</string>
+    <string name="settings_backdrop_preset_violet">Фиолетовый</string>
+    <string name="settings_backdrop_preset_crimson">Багровый</string>
+    <string name="settings_backdrop_preset_sunset">Закат</string>
+    <string name="settings_backdrop_preset_graphite">Графит</string>
+    <string name="settings_backdrop_game_art_title">Изображения игр</string>
+    <string name="settings_backdrop_game_art_subtitle">Показывать изображение выбранной игры на главном экране, в сведениях об игре и на похожих экранах</string>
 
     <string name="settings_backdrop_density_title">Плотность</string>
     <string name="settings_backdrop_scatter_title">Разброс</string>

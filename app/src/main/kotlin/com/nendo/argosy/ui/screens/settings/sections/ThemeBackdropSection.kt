@@ -37,6 +37,7 @@ import com.nendo.argosy.data.preferences.BackdropEdgeStyle
 import com.nendo.argosy.data.preferences.BackdropMotion
 import com.nendo.argosy.data.preferences.BackdropPreset
 import com.nendo.argosy.data.preferences.BackdropVertexIcon
+import com.nendo.argosy.data.preferences.HomeBackgroundMode
 import com.nendo.argosy.ui.components.ActionPreference
 import com.nendo.argosy.ui.components.CyclePreference
 import com.nendo.argosy.ui.components.DirectionRingModal
@@ -54,13 +55,15 @@ import com.nendo.argosy.ui.theme.LocalArgosyTheme
 import com.nendo.argosy.ui.theme.backdrop.BackdropRole
 import com.nendo.argosy.ui.theme.backdrop.drawsLattice
 import com.nendo.argosy.ui.theme.backdrop.surfaceBackdrop
+import com.nendo.argosy.ui.theme.backdrop.usesStrength
 import com.nendo.argosy.ui.theme.generated.ComponentDefaults
 import kotlin.math.roundToInt
 
 internal data class ThemeBackdropLayoutState(
     val enabled: Boolean,
     val motion: BackdropMotion,
-    val drawsLattice: Boolean = true
+    val drawsLattice: Boolean = true,
+    val usesStrength: Boolean = true
 ) {
     val shapesLattice: Boolean get() = enabled && drawsLattice
 
@@ -68,7 +71,8 @@ internal data class ThemeBackdropLayoutState(
         fun from(state: SettingsUiState) = ThemeBackdropLayoutState(
             enabled = state.display.surfaceBackdrop.enabled,
             motion = state.display.surfaceBackdrop.motion,
-            drawsLattice = state.display.surfaceBackdrop.preset.drawsLattice
+            drawsLattice = state.display.surfaceBackdrop.preset.drawsLattice,
+            usesStrength = state.display.surfaceBackdrop.preset.usesStrength
         )
     }
 }
@@ -96,6 +100,8 @@ internal sealed class ThemeBackdropItem(
     data object Enabled : Row("backdropEnabled", "pattern", R.string.settings_backdrop_enabled_title)
     data object Preset :
         Row("backdropPreset", "pattern", R.string.settings_backdrop_preset_title, { it.enabled })
+    data object GameArt :
+        Row("backdropGameArt", "pattern", R.string.settings_backdrop_game_art_title, { it.enabled })
     data object Density :
         Row("backdropDensity", "pattern", R.string.settings_backdrop_density_title, { it.shapesLattice })
     data object Scatter :
@@ -103,7 +109,7 @@ internal sealed class ThemeBackdropItem(
     data object ScaleJitter :
         Row("backdropScaleJitter", "pattern", R.string.settings_backdrop_scale_jitter_title, { it.shapesLattice })
     data object Strength :
-        Row("backdropStrength", "pattern", R.string.settings_backdrop_strength_title, { it.enabled })
+        Row("backdropStrength", "pattern", R.string.settings_backdrop_strength_title, { it.enabled && it.usesStrength })
     data object EdgeLines :
         Row("backdropEdgeLines", "layers", R.string.settings_backdrop_edge_title, { it.shapesLattice })
     data object CornerIcons :
@@ -134,7 +140,7 @@ internal sealed class ThemeBackdropItem(
 
         val ALL: List<ThemeBackdropItem>
             get() = listOf(
-                PatternHeader, Enabled, Preset, Density, Scatter, ScaleJitter, Strength, Reshuffle,
+                PatternHeader, Enabled, Preset, GameArt, Density, Scatter, ScaleJitter, Strength, Reshuffle,
                 LayersSpacer, LayersHeader, EdgeLines, CornerIcons, Motion, Speed, Direction
             )
     }
@@ -162,6 +168,15 @@ internal fun backdropPresetLabelRes(preset: BackdropPreset): Int = when (preset)
     BackdropPreset.ICON_GRID -> R.string.settings_backdrop_preset_icon_grid
     BackdropPreset.PLATFORMS -> R.string.settings_backdrop_preset_platforms
     BackdropPreset.COVER_GLOW -> R.string.settings_backdrop_preset_cover_glow
+    BackdropPreset.PLAIN -> R.string.settings_backdrop_preset_plain
+    BackdropPreset.ACCENT -> R.string.settings_backdrop_preset_accent
+    BackdropPreset.MIDNIGHT -> R.string.settings_backdrop_preset_midnight
+    BackdropPreset.OCEAN -> R.string.settings_backdrop_preset_ocean
+    BackdropPreset.EMERALD -> R.string.settings_backdrop_preset_emerald
+    BackdropPreset.VIOLET -> R.string.settings_backdrop_preset_violet
+    BackdropPreset.CRIMSON -> R.string.settings_backdrop_preset_crimson
+    BackdropPreset.SUNSET -> R.string.settings_backdrop_preset_sunset
+    BackdropPreset.GRAPHITE -> R.string.settings_backdrop_preset_graphite
 }
 
 private fun backdropEdgeStyleLabelRes(style: BackdropEdgeStyle): Int = when (style) {
@@ -202,7 +217,8 @@ fun ThemeBackdropSection(uiState: SettingsUiState, viewModel: SettingsViewModel)
         ThemeBackdropLayoutState(
             enabled = config.enabled,
             motion = config.motion,
-            drawsLattice = config.preset.drawsLattice
+            drawsLattice = config.preset.drawsLattice,
+            usesStrength = config.preset.usesStrength
         )
     }
     val visibleItems = remember(layoutState) { themeBackdropLayout.visibleItems(layoutState) }
@@ -253,6 +269,16 @@ fun ThemeBackdropSection(uiState: SettingsUiState, viewModel: SettingsViewModel)
                 },
                 onSelect = { viewModel.setBackdropPreset(BackdropPreset.entries[it]) },
                 pickerRequestToken = pickerToken(item)
+            )
+
+            is ThemeBackdropItem.GameArt -> SwitchPreference(
+                title = stringResource(item.labelRes),
+                subtitle = stringResource(R.string.settings_backdrop_game_art_subtitle),
+                isEnabled = uiState.display.homeBackgroundMode == HomeBackgroundMode.GAME_ART,
+                isFocused = isFocused(item),
+                onToggle = {
+                    viewModel.setHomeBackgroundMode(if (it) HomeBackgroundMode.GAME_ART else HomeBackgroundMode.PATTERN)
+                }
             )
 
             is ThemeBackdropItem.Density -> SliderPreference(

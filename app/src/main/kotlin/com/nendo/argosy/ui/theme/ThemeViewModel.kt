@@ -16,6 +16,7 @@ import com.nendo.argosy.data.preferences.BoxArtOuterEffect
 import com.nendo.argosy.data.preferences.BoxArtOuterEffectThickness
 import com.nendo.argosy.data.preferences.GlowColorMode
 import com.nendo.argosy.data.preferences.GripReserveMode
+import com.nendo.argosy.data.preferences.HomeBackgroundMode
 import com.nendo.argosy.data.preferences.PlatformIndicatorContent
 import com.nendo.argosy.data.preferences.PlatformIndicatorStyle
 import com.nendo.argosy.data.preferences.SystemIconPadding
@@ -204,7 +205,8 @@ fun UserPreferences.toThemeState(): ThemeState = ThemeState(
         seed = display.backdropSeed,
         motion = display.backdropMotion,
         motionSpeed = display.backdropMotionSpeed,
-        driftAngle = display.backdropDriftAngle
+        driftAngle = display.backdropDriftAngle,
+        replacesGameArt = display.homeBackgroundMode == HomeBackgroundMode.PATTERN
     ),
     boxArtShape = display.boxArtShape,
     boxArtCornerRadius = display.boxArtCornerRadius,

@@ -29,6 +29,10 @@ import com.nendo.argosy.ui.screens.gamedetail.GameDetailUi
 import com.nendo.argosy.ui.screens.gamedetail.GameDetailUiState
 import com.nendo.argosy.ui.screens.gamedetail.GameDetailViewModel
 import com.nendo.argosy.ui.screens.gamedetail.OverviewStop
+import com.nendo.argosy.ui.theme.backdrop.BackdropRole
+import com.nendo.argosy.ui.theme.backdrop.LocalSurfaceBackdrop
+import com.nendo.argosy.ui.theme.backdrop.hidesGameArt
+import com.nendo.argosy.ui.theme.backdrop.surfaceBackdrop
 import com.nendo.argosy.ui.theme.generated.ComponentDefaults
 
 @Composable
@@ -38,6 +42,10 @@ internal fun GameDetailBackdrop(
     onRepairBackground: (failedPath: String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (LocalSurfaceBackdrop.current.hidesGameArt) {
+        Box(modifier = modifier.fillMaxSize().surfaceBackdrop(BackdropRole.CONTENT))
+        return
+    }
     val tokens = ComponentDefaults.GameDetail
     val liveBackgroundPath = rememberResolvedBackgroundPath(game.id, game.backgroundPath)
     val backgroundPath = uiState.repairedBackgroundPath ?: liveBackgroundPath

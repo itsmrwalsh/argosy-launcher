@@ -458,6 +458,21 @@ object ComponentDefaults {
         const val stampCellRatio = 0.6f
     }
 
+    object BackdropGradient {
+        val stops = listOf(0f, 0.5f, 1f)
+        val lightnessDark = listOf(0.24f, 0.13f, 0.06f)
+        val lightnessLight = listOf(0.96f, 0.9f, 0.82f)
+        const val saturation = 0.6f
+        const val strengthFloorRatio = 0.5f
+        const val accentHueShift = 24
+        val midnightHues = listOf(232f, 258f)
+        val oceanHues = listOf(192f, 218f)
+        val emeraldHues = listOf(142f, 168f)
+        val violetHues = listOf(286f, 256f)
+        val crimsonHues = listOf(352f, 328f)
+        val sunsetHues = listOf(22f, 300f)
+    }
+
     object OverlayLegibility {
         const val scrimPaddingHorizDp = 12
         const val scrimPaddingVertDp = 6

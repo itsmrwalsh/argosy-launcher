@@ -19,12 +19,19 @@ data class BackdropConfig(
     val seed: Long = 0L,
     val motion: BackdropMotion = BackdropMotion.SWAY,
     val motionSpeed: Int = 75,
-    val driftAngle: Float = 45f
+    val driftAngle: Float = 45f,
+    val replacesGameArt: Boolean = false
 )
 
 /**
- * This config with [preset] chosen. A lattice preset brings its own edge and corner layers; Cover
- * Glow keeps the stored ones.
+ * Whether screens that fill themselves with a game's art draw this backdrop there instead.
+ */
+val BackdropConfig.hidesGameArt: Boolean
+    get() = enabled && replacesGameArt
+
+/**
+ * This config with [preset] chosen. A lattice preset brings its own edge and corner layers; any
+ * other preset keeps the stored ones.
  */
 fun BackdropConfig.withPreset(preset: BackdropPreset): BackdropConfig =
     if (preset.drawsLattice) {
@@ -40,7 +47,7 @@ val BackdropPreset.cellShape: BackdropCellShape
         BackdropPreset.DOTS -> BackdropCellShape.DOT
         BackdropPreset.HEX -> BackdropCellShape.HEX_OUTLINE
         BackdropPreset.PLATFORMS -> BackdropCellShape.PLATFORM_STAMPS
-        BackdropPreset.SCANLINES, BackdropPreset.ICON_GRID, BackdropPreset.COVER_GLOW -> BackdropCellShape.NONE
+        else -> BackdropCellShape.NONE
     }
 
 /**
@@ -48,7 +55,17 @@ val BackdropPreset.cellShape: BackdropCellShape
  * only where this is true.
  */
 val BackdropPreset.drawsLattice: Boolean
-    get() = this != BackdropPreset.COVER_GLOW
+    get() = when (this) {
+        BackdropPreset.DOTS, BackdropPreset.SCANLINES, BackdropPreset.HEX,
+        BackdropPreset.ICON_GRID, BackdropPreset.PLATFORMS -> true
+        else -> false
+    }
+
+/**
+ * False for the plain canvas, the one preset the strength setting does nothing to.
+ */
+val BackdropPreset.usesStrength: Boolean
+    get() = this != BackdropPreset.PLAIN
 
 val BackdropPreset.horizontalEdgesOnly: Boolean
     get() = this == BackdropPreset.SCANLINES
@@ -57,8 +74,7 @@ val BackdropPreset.defaultEdgeStyle: BackdropEdgeStyle
     get() = when (this) {
         BackdropPreset.SCANLINES -> BackdropEdgeStyle.SOLID
         BackdropPreset.ICON_GRID -> BackdropEdgeStyle.FADED
-        BackdropPreset.DOTS, BackdropPreset.HEX, BackdropPreset.PLATFORMS,
-        BackdropPreset.COVER_GLOW -> BackdropEdgeStyle.NONE
+        else -> BackdropEdgeStyle.NONE
     }
 
 val BackdropPreset.defaultVertexIcons: BackdropVertexIcon

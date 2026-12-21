@@ -543,7 +543,7 @@
 
     <string name="settings_home_screen_background_title">Arrière-plan</string>
     <string name="settings_home_screen_background_mode_game_art">Jaquette du jeu</string>
-    <string name="settings_home_screen_background_mode_pattern">Motif</string>
+    <string name="settings_home_screen_background_mode_pattern">Arrière-plan</string>
     <string name="settings_home_screen_game_artwork_title">Jaquette du jeu</string>
     <string name="settings_home_screen_game_artwork_subtitle">Utiliser la jaquette du jeu comme arrière-plan</string>
     <string name="settings_home_screen_custom_image_title">Image personnalisée</string>
@@ -899,13 +899,24 @@
     <string name="settings_backdrop_enabled_title">Arrière-plan</string>
     <string name="settings_backdrop_enabled_subtitle">Affiché derrière les menus et l\'écran compagnon</string>
 
-    <string name="settings_backdrop_preset_title">Motif</string>
+    <string name="settings_backdrop_preset_title">Style</string>
     <string name="settings_backdrop_preset_dots">Points</string>
     <string name="settings_backdrop_preset_scanlines">Lignes de balayage</string>
     <string name="settings_backdrop_preset_hex">Hex</string>
     <string name="settings_backdrop_preset_icon_grid">Grille d\'icônes</string>
     <string name="settings_backdrop_preset_platforms">Plateformes</string>
     <string name="settings_backdrop_preset_cover_glow">Halo de jaquette</string>
+    <string name="settings_backdrop_preset_plain">Uni</string>
+    <string name="settings_backdrop_preset_accent">Couleur du thème</string>
+    <string name="settings_backdrop_preset_midnight">Minuit</string>
+    <string name="settings_backdrop_preset_ocean">Océan</string>
+    <string name="settings_backdrop_preset_emerald">Émeraude</string>
+    <string name="settings_backdrop_preset_violet">Violet</string>
+    <string name="settings_backdrop_preset_crimson">Cramoisi</string>
+    <string name="settings_backdrop_preset_sunset">Coucher de soleil</string>
+    <string name="settings_backdrop_preset_graphite">Graphite</string>
+    <string name="settings_backdrop_game_art_title">Illustrations du jeu</string>
+    <string name="settings_backdrop_game_art_subtitle">Afficher l\'image du jeu sélectionné derrière l\'accueil, les détails et les écrans similaires</string>
 
     <string name="settings_backdrop_density_title">Densité</string>
     <string name="settings_backdrop_scatter_title">Dispersion</string>

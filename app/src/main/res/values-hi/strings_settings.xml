@@ -537,7 +537,7 @@
 
     <string name="settings_home_screen_background_title">बैकग्राउंड</string>
     <string name="settings_home_screen_background_mode_game_art">गेम आर्ट</string>
-    <string name="settings_home_screen_background_mode_pattern">पैटर्न</string>
+    <string name="settings_home_screen_background_mode_pattern">बैकड्रॉप</string>
     <string name="settings_home_screen_game_artwork_title">गेम आर्टवर्क</string>
     <string name="settings_home_screen_game_artwork_subtitle">बैकग्राउंड के रूप में गेम कवर का उपयोग करें</string>
     <string name="settings_home_screen_custom_image_title">कस्टम इमेज</string>
@@ -881,13 +881,24 @@
     <string name="settings_backdrop_enabled_title">बैकड्रॉप</string>
     <string name="settings_backdrop_enabled_subtitle">मेनू और कम्पैनियन स्क्रीन के पीछे दिखता है</string>
 
-    <string name="settings_backdrop_preset_title">पैटर्न</string>
+    <string name="settings_backdrop_preset_title">शैली</string>
     <string name="settings_backdrop_preset_dots">डॉट्स</string>
     <string name="settings_backdrop_preset_scanlines">स्कैनलाइन</string>
     <string name="settings_backdrop_preset_hex">हेक्स</string>
     <string name="settings_backdrop_preset_icon_grid">आइकन ग्रिड</string>
     <string name="settings_backdrop_preset_platforms">प्लेटफ़ॉर्म</string>
     <string name="settings_backdrop_preset_cover_glow">कवर ग्लो</string>
+    <string name="settings_backdrop_preset_plain">सादा</string>
+    <string name="settings_backdrop_preset_accent">थीम का रंग</string>
+    <string name="settings_backdrop_preset_midnight">मिडनाइट</string>
+    <string name="settings_backdrop_preset_ocean">ओशन</string>
+    <string name="settings_backdrop_preset_emerald">एमराल्ड</string>
+    <string name="settings_backdrop_preset_violet">वायलेट</string>
+    <string name="settings_backdrop_preset_crimson">क्रिमसन</string>
+    <string name="settings_backdrop_preset_sunset">सनसेट</string>
+    <string name="settings_backdrop_preset_graphite">ग्रेफ़ाइट</string>
+    <string name="settings_backdrop_game_art_title">गेम आर्टवर्क</string>
+    <string name="settings_backdrop_game_art_subtitle">होम, गेम विवरण और ऐसी स्क्रीन के पीछे चुने हुए गेम का चित्र दिखाएँ</string>
 
     <string name="settings_backdrop_density_title">डेंसिटी</string>
     <string name="settings_backdrop_scatter_title">स्कैटर</string>

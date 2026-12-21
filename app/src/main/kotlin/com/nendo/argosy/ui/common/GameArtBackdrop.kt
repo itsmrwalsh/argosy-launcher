@@ -12,13 +12,22 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import com.nendo.argosy.ui.theme.Dimens
 import com.nendo.argosy.ui.theme.LocalArgosyTheme
+import com.nendo.argosy.ui.theme.backdrop.BackdropRole
+import com.nendo.argosy.ui.theme.backdrop.LocalSurfaceBackdrop
+import com.nendo.argosy.ui.theme.backdrop.hidesGameArt
+import com.nendo.argosy.ui.theme.backdrop.surfaceBackdrop
 
 /**
  * A game's art blurred behind a screen, under a scrim that keeps the screen's text readable.
- * Draws the scrim alone when [imagePath] is null.
+ * Draws the scrim alone when [imagePath] is null, and the theme backdrop instead when the player
+ * keeps game art off their screens.
  */
 @Composable
 fun GameArtBackdrop(imagePath: String?, modifier: Modifier = Modifier) {
+    if (LocalSurfaceBackdrop.current.hidesGameArt) {
+        Box(modifier = modifier.fillMaxSize().surfaceBackdrop(BackdropRole.CONTENT))
+        return
+    }
     BlurredBackdrop(model = imagePath?.let { rememberFileImageModel(it) }, modifier = modifier)
 }
 

@@ -46,3 +46,6 @@ jobs:
           ./gradlew :app:testDebugUnitTest
           --tests 'com.nendo.argosy.data.moonlight.*'
           --tests 'com.nendo.argosy.ui.navigation.*'
+          --tests 'com.nendo.argosy.ui.theme.*'
+          --tests 'com.nendo.argosy.data.preferences.*'
+          --tests 'com.nendo.argosy.ui.screens.settings.*'
