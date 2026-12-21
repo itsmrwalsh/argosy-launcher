@@ -42,7 +42,7 @@ object RouteRestore {
     fun restoreStack(route: String): List<String> {
         val segments = route.substringBefore('?').split('/')
         val parents = when (segments.first()) {
-            Screen.ROUTE_HOME -> return emptyList()
+            Screen.ROUTE_START -> return emptyList()
             Screen.ROUTE_COLLECTION_DETAIL -> listOf(Screen.Collections.route)
             Screen.ROUTE_VIRTUAL_BROWSER -> if (segments.size > 2) {
                 listOf(Screen.Collections.route, "${Screen.ROUTE_VIRTUAL_BROWSER}/${segments[1]}")

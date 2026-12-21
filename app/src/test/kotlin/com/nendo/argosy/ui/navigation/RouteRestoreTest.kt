@@ -62,12 +62,17 @@ class RouteRestoreTest {
     }
 
     @Test
-    fun `home rebuilds nothing`() {
-        assertEquals(emptyList<String>(), RouteRestore.restoreStack("home"))
+    fun `start rebuilds nothing`() {
+        assertEquals(emptyList<String>(), RouteRestore.restoreStack("start"))
     }
 
     @Test
-    fun `a top-level screen sits directly on home`() {
+    fun `home sits directly on start`() {
+        assertEquals(listOf("home"), RouteRestore.restoreStack("home"))
+    }
+
+    @Test
+    fun `a top-level screen sits directly on start`() {
         assertEquals(listOf("settings?platformId=-1"), RouteRestore.restoreStack("settings?platformId=-1"))
         assertEquals(listOf("game/42"), RouteRestore.restoreStack("game/42"))
     }

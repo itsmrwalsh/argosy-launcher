@@ -39,6 +39,7 @@ data class AppPreferences(
     val secondaryHomeApps: List<String> = emptyList(),
     val visibleSystemApps: Set<String> = emptySet(),
     val appOrder: List<String> = emptyList(),
+    val startApps: List<String>? = null,
     val gameApps: Set<String> = emptySet(),
     val nonGameApps: Set<String> = emptySet(),
     val seenRelease: SeenRelease = SeenRelease(),
@@ -82,6 +83,7 @@ class AppPreferencesRepository @Inject constructor(
         val SECONDARY_HOME_APPS = stringPreferencesKey("secondary_home_apps")
         val VISIBLE_SYSTEM_APPS = stringPreferencesKey("visible_system_apps")
         val APP_ORDER = stringPreferencesKey("app_order")
+        val START_APPS = stringPreferencesKey("start_apps")
         val GAME_APPS = stringPreferencesKey("game_apps")
         val NON_GAME_APPS = stringPreferencesKey("non_game_apps")
         val PLATFORM_ORDER_CUSTOMISED = booleanPreferencesKey("platform_order_customised")
@@ -134,6 +136,9 @@ class AppPreferencesRepository @Inject constructor(
                 ?.split(",")
                 ?.filter { it.isNotBlank() }
                 ?: emptyList(),
+            startApps = prefs[Keys.START_APPS]
+                ?.split(",")
+                ?.filter { it.isNotBlank() },
             gameApps = parseDockPins(prefs[Keys.GAME_APPS]).toSet(),
             nonGameApps = parseDockPins(prefs[Keys.NON_GAME_APPS]).toSet(),
             seenRelease = SeenRelease(
@@ -293,6 +298,14 @@ class AppPreferencesRepository @Inject constructor(
             if (apps.isEmpty()) prefs.remove(Keys.VISIBLE_SYSTEM_APPS)
             else prefs[Keys.VISIBLE_SYSTEM_APPS] = apps.joinToString(",")
         }
+    }
+
+    /**
+     * Stores the apps pinned to the start screen, in order. An empty list is kept as written so
+     * a player who removed every app is not handed the suggestions again.
+     */
+    suspend fun setStartApps(packages: List<String>) {
+        dataStore.edit { prefs -> prefs[Keys.START_APPS] = packages.joinToString(",") }
     }
 
     suspend fun setAppOrder(order: List<String>) {

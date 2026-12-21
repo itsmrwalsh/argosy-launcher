@@ -30,6 +30,8 @@ import com.nendo.argosy.ui.screens.library.LibraryScreen
 import com.nendo.argosy.ui.screens.media.MediaDetailScreen
 import com.nendo.argosy.ui.screens.media.MediaLibraryScreen
 import com.nendo.argosy.ui.screens.moonlight.MoonlightScreen
+import com.nendo.argosy.ui.screens.start.StartDestination
+import com.nendo.argosy.ui.screens.start.StartScreen
 import com.nendo.argosy.ui.screens.music.MUSIC_SETTINGS_SECTION
 import com.nendo.argosy.ui.screens.music.MusicScreen
 import com.nendo.argosy.ui.screens.doodle.DoodleScreen
@@ -58,8 +60,10 @@ fun NavGraph(
 ) {
     val navigateToDefault = remember {
         {
-            navController.navigate(Screen.Home.route) {
-                popUpTo(0) { inclusive = true }
+            if (!navController.popBackStack(Screen.Start.route, inclusive = false)) {
+                navController.navigate(Screen.Start.route) {
+                    popUpTo(0) { inclusive = true }
+                }
             }
         }
     }
@@ -86,16 +90,30 @@ fun NavGraph(
         composable(Screen.FirstRun.route) {
             SetupScreen(
                 onComplete = {
-                    navController.navigate(Screen.Home.route) {
+                    navController.navigate(Screen.Start.route) {
                         popUpTo(navController.graph.id) { inclusive = true }
                     }
                 }
             )
         }
 
+        composable(Screen.Start.route) {
+            StartScreen(
+                onOpen = { destination ->
+                    val route = when (destination) {
+                        StartDestination.RETRO_GAMES -> Screen.Home.route
+                        StartDestination.STREAMING -> Screen.Moonlight.route
+                        StartDestination.ANDROID_GAMES -> Screen.Apps.route
+                    }
+                    navController.navigate(route) { launchSingleTop = true }
+                },
+                onDrawerToggle = onDrawerToggle
+            )
+        }
+
         composable(Screen.Home.route) { OwnFrostedBackdrop {
             HomeScreen(
-                isDefaultView = true,
+                isDefaultView = false,
                 videoPreviewBlocked = videoPreviewBlocked,
                 videoPreviewMenuOpen = videoPreviewMenuOpen,
                 onNavigateToCollections = { collectionId ->

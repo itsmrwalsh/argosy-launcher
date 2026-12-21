@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_drawer_title">開始</string>
+    <string name="start_retro_title">復古遊戲</string>
+    <string name="start_retro_subtitle">主機、掌機和街機</string>
+    <string name="start_streaming_title">串流</string>
+    <string name="start_streaming_subtitle">用 Moonlight 從電腦遊玩</string>
+    <string name="start_android_title">Android 遊戲</string>
+    <string name="start_android_subtitle">本裝置上安裝的遊戲</string>
+    <string name="start_apps_title">應用程式</string>
+    <string name="start_add_app">新增應用程式</string>
+    <string name="start_store">Play 商店</string>
+    <string name="start_hint_options">選項</string>
+    <string name="start_picker_empty">所有已安裝的應用程式都已在這裡</string>
+    <string name="start_launch_failed">無法開啟該應用程式</string>
+    <string name="start_menu_open">開啟</string>
+    <string name="start_menu_move_left">左移</string>
+    <string name="start_menu_move_right">右移</string>
+    <string name="start_menu_remove">從開始移除</string>
+</resources>

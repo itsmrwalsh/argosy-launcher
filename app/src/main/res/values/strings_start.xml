@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_drawer_title">Start</string>
+    <string name="start_retro_title">Retro Games</string>
+    <string name="start_retro_subtitle">Consoles, handhelds and arcade</string>
+    <string name="start_streaming_title">Streaming</string>
+    <string name="start_streaming_subtitle">Play from your PC with Moonlight</string>
+    <string name="start_android_title">Android Games</string>
+    <string name="start_android_subtitle">Games installed on this device</string>
+    <string name="start_apps_title">Apps</string>
+    <string name="start_add_app">Add app</string>
+    <string name="start_store">Play Store</string>
+    <string name="start_hint_options">Options</string>
+    <string name="start_picker_empty">Every installed app is already here</string>
+    <string name="start_launch_failed">Could not open that app</string>
+    <string name="start_menu_open">Open</string>
+    <string name="start_menu_move_left">Move left</string>
+    <string name="start_menu_move_right">Move right</string>
+    <string name="start_menu_remove">Remove from Start</string>
+</resources>

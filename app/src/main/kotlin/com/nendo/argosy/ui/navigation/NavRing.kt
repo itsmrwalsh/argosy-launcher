@@ -12,6 +12,7 @@ import com.nendo.argosy.ui.DrawerItem
  */
 object NavRing {
     val PAGES: List<DrawerItem> = listOf(
+        DrawerItem(Screen.Start.route, R.string.start_drawer_title),
         DrawerItem(Screen.Home.route, R.string.ui_drawer_nav_home),
         DrawerItem(Screen.Social.route, R.string.ui_drawer_nav_social),
         DrawerItem(Screen.QuayPass.route, R.string.ui_drawer_nav_quaypass),
@@ -29,6 +30,7 @@ object NavRing {
     )
 
     val DEFAULT_TOKENS: List<String> = listOf(
+        Screen.Start.route,
         Screen.Home.route,
         Screen.Library.route,
         Screen.Collections.route,
@@ -44,6 +46,7 @@ object NavRing {
     private val settingsToken = token(Screen.Settings.route)
     private val knownTokens: Set<String> = PAGES.map { token(it.route) }.toSet()
     private val fixedTokens: Set<String> = setOf(
+        Screen.Start.route,
         Screen.Home.route,
         Screen.Library.route,
         Screen.Apps.route,

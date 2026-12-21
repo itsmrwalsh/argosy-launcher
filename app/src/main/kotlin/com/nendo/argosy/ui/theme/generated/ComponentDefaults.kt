@@ -1140,6 +1140,12 @@ object ComponentDefaults {
         const val tileHeightDp = 124
     }
 
+    object StartScreen {
+        const val destinationHeightDp = 220
+        const val destinationIconSizeDp = 56
+        const val appTileWidthDp = 128
+    }
+
     object ResumePlayer {
         const val cardMaxWidthDp = 520
         const val cardHeightDp = 72

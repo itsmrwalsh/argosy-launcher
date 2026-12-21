@@ -7,6 +7,7 @@ import org.junit.Test
 
 class NavRingHiddenPagesTest {
 
+    private val start = NavRing.token(Screen.Start.route)
     private val home = NavRing.token(Screen.Home.route)
     private val library = NavRing.token(Screen.Library.route)
     private val apps = NavRing.token(Screen.Apps.route)
@@ -15,13 +16,13 @@ class NavRingHiddenPagesTest {
     private val checkIn = NavRing.token(Screen.QuayPass.route)
 
     @Test
-    fun `home library apps and settings can never be hidden`() {
-        listOf(home, library, apps, settings).forEach { assertFalse(it, NavRing.isHideable(it)) }
+    fun `start home library apps and settings can never be hidden`() {
+        listOf(start, home, library, apps, settings).forEach { assertFalse(it, NavRing.isHideable(it)) }
     }
 
     @Test
     fun `every other drawer page can be hidden`() {
-        val fixed = setOf(home, library, apps, settings)
+        val fixed = setOf(start, home, library, apps, settings)
 
         NavRing.PAGES.map { NavRing.token(it.route) }
             .filterNot { it in fixed }

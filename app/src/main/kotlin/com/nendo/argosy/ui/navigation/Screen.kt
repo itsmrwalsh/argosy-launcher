@@ -2,6 +2,7 @@ package com.nendo.argosy.ui.navigation
 
 sealed class Screen(val route: String) {
     data object FirstRun : Screen("first_run")
+    data object Start : Screen("start")
     data object Home : Screen("home")
     data object Library : Screen("library?platformId={platformId}&source={source}&filters={filters}") {
         fun createRoute(
@@ -100,6 +101,7 @@ sealed class Screen(val route: String) {
     data object NowPlaying : Screen("now_playing")
 
     companion object {
+        const val ROUTE_START = "start"
         const val ROUTE_HOME = "home"
         const val ROUTE_LIBRARY = "library"
         const val ROUTE_COLLECTIONS = "collections"

@@ -226,7 +226,7 @@ fun ArgosyApp(
         val entry = withTimeoutOrNull(NAV_READY_TIMEOUT_MS) {
             navController.currentBackStackEntryFlow.first()
         } ?: return@LaunchedEffect
-        if (entry.destination.route != Screen.Home.route || navController.previousBackStackEntry != null) {
+        if (entry.destination.route != Screen.Start.route || navController.previousBackStackEntry != null) {
             return@LaunchedEffect
         }
         stack.forEach { navController.navigate(it) }
@@ -247,7 +247,7 @@ fun ArgosyApp(
             val current = navController.currentDestination?.route
             if (route != current) {
                 navController.navigate(route) {
-                    popUpTo(Screen.Home.route) { saveState = true }
+                    popUpTo(Screen.Start.route) { saveState = true }
                     launchSingleTop = true
                     restoreState = RouteRestore.keepsPlace(route)
                 }
@@ -435,7 +435,7 @@ fun ArgosyApp(
     val startDestination = remember(uiState.isLoading) {
         when {
             uiState.setupIncomplete -> Screen.FirstRun.route
-            else -> Screen.Home.route
+            else -> Screen.Start.route
         }
     }
 
@@ -1072,9 +1072,11 @@ fun ArgosyApp(
             if (quickMenuState.isVisible) closeQuickMenu()
             if (press == HomePress.HOLD && runningGamesUi.appCount > 0) {
                 navigateFromDrawer(Screen.Running.route)
-            } else if (!route.startsWith(Screen.Home.route)) {
-                navController.navigate(Screen.Home.route) {
-                    popUpTo(Screen.Home.route) { inclusive = true }
+            } else if (route != Screen.Start.route &&
+                !navController.popBackStack(Screen.Start.route, inclusive = false)
+            ) {
+                navController.navigate(Screen.Start.route) {
+                    popUpTo(0) { inclusive = true }
                     launchSingleTop = true
                 }
             }
