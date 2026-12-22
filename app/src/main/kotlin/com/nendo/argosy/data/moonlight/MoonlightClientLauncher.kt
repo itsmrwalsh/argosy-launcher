@@ -9,8 +9,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Opens an installed Moonlight build. Every build keeps upstream's class names, so any of them
- * takes the same shortcut extras.
+ * Opens an installed Moonlight build, Argosy Stream first. Every build keeps upstream's class
+ * names, so any of them takes the same shortcut extras.
  */
 @Singleton
 class MoonlightClientLauncher @Inject constructor(
@@ -35,6 +35,7 @@ class MoonlightClientLauncher @Inject constructor(
 
     private companion object {
         val CLIENT_PACKAGES = listOf(
+            "com.nendo.argosy.stream",
             "com.limelight.noir",
             "com.limelight.perf",
             "com.limelight",
