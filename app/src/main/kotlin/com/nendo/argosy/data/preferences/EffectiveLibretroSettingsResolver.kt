@@ -82,12 +82,9 @@ class EffectiveLibretroSettingsResolver @Inject constructor(
         framesEnabled: Boolean,
         platformSlug: String,
         platformOverride: String?
-    ): String? {
-        if (!framesEnabled) return null
-        return when (platformOverride) {
-            null -> frameRegistry.getFramesForPlatform(platformSlug).firstOrNull()?.id
-            FrameRegistry.NO_FRAME_ID -> null
-            else -> platformOverride
-        }
+    ): String? = when (platformOverride) {
+        null -> if (framesEnabled) frameRegistry.getFramesForPlatform(platformSlug).firstOrNull()?.id else null
+        FrameRegistry.NO_FRAME_ID -> null
+        else -> platformOverride
     }
 }
