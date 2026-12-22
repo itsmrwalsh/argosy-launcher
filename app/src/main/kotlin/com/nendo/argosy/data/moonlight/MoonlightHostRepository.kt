@@ -1,5 +1,6 @@
 package com.nendo.argosy.data.moonlight
 
+import com.nendo.argosy.data.model.moonlight.HomeAssistantConnection
 import com.nendo.argosy.data.model.moonlight.MoonlightEndpoint
 import com.nendo.argosy.data.model.moonlight.MoonlightHost
 import com.nendo.argosy.data.model.moonlight.MoonlightHostStatus
@@ -15,6 +16,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,7 +24,8 @@ import javax.inject.Singleton
 class MoonlightHostRepository @Inject constructor(
     private val store: MoonlightHostStore,
     private val discovery: MoonlightDiscovery,
-    private val serverInfo: MoonlightServerInfoClient
+    private val serverInfo: MoonlightServerInfoClient,
+    private val homeAssistant: HomeAssistantClient
 ) {
     private val writeLock = Mutex()
     private var loaded = false
@@ -61,6 +64,38 @@ class MoonlightHostRepository @Inject constructor(
 
     suspend fun removeGame(uuid: String, name: String) = change { MoonlightHosts.removeGame(it, uuid, name) }
 
+    suspend fun setWakeEntity(uuid: String, entityId: String?) = change { hosts ->
+        hosts.map { if (it.uuid == uuid) it.copy(wakeEntity = entityId?.trim()?.ifEmpty { null }) else it }
+    }
+
+    suspend fun homeAssistantConnection(): HomeAssistantConnection? = store.readHomeAssistant()
+
+    suspend fun setHomeAssistantConnection(connection: HomeAssistantConnection) =
+        store.writeHomeAssistant(connection)
+
+    /**
+     * Asks Home Assistant to power on the PC, then waits until it answers, at most [timeoutMs].
+     */
+    suspend fun wake(uuid: String, timeoutMs: Long = WAKE_TIMEOUT_MS): WakeResult {
+        val host = _hosts.value.firstOrNull { it.uuid == uuid } ?: return WakeResult.NOT_SET_UP
+        val entity = host.wakeEntity ?: return WakeResult.NOT_SET_UP
+        val connection = store.readHomeAssistant() ?: return WakeResult.NOT_SET_UP
+        if (!homeAssistant.activate(connection, entity)) return WakeResult.HOME_ASSISTANT_FAILED
+        val online = withTimeoutOrNull(timeoutMs) {
+            refresh(host)
+            while (!isAwake(uuid)) {
+                delay(WAKE_POLL_MS)
+                refresh(host)
+            }
+            true
+        }
+        return if (online == true) WakeResult.ONLINE else WakeResult.TIMED_OUT
+    }
+
+    private fun isAwake(uuid: String): Boolean = _statuses.value[uuid].let {
+        it == MoonlightHostStatus.ONLINE || it == MoonlightHostStatus.STREAMING
+    }
+
     private suspend fun refresh(host: MoonlightHost) {
         val info = serverInfo.fetch(MoonlightEndpoint(host.address, host.port))
         if (info?.uuid == host.uuid) {
@@ -90,8 +125,12 @@ class MoonlightHostRepository @Inject constructor(
 
     private companion object {
         const val STATUS_INTERVAL_MS = 10_000L
+        const val WAKE_TIMEOUT_MS = 150_000L
+        const val WAKE_POLL_MS = 3_000L
     }
 }
+
+enum class WakeResult { ONLINE, NOT_SET_UP, HOME_ASSISTANT_FAILED, TIMED_OUT }
 
 object MoonlightHosts {
     /**

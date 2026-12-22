@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -135,7 +138,14 @@ fun MoonlightScreen(
 
     MoonlightMenu(uiState = uiState, onSelect = viewModel::selectMenuItem, onDismiss = viewModel::dismissMenu)
     uiState.dialog?.let { dialog ->
-        MoonlightEntryDialog(dialog, onDismiss = { viewModel.dismissDialog() }, onSubmit = viewModel::submitDialog)
+        key(dialog) {
+            MoonlightEntryDialog(
+                dialog = dialog,
+                initialText = uiState.dialogText,
+                onDismiss = { viewModel.dismissDialog() },
+                onSubmit = viewModel::submitDialog
+            )
+        }
     }
 }
 
@@ -201,7 +211,9 @@ private fun MoonlightList(
             OptionItem(
                 label = entry.game ?: entry.hostName,
                 subtext = if (entry.game == null) {
-                    stringResource(statusLabel(entry.status))
+                    stringResource(
+                        if (entry.hostUuid == uiState.wakingHostUuid) R.string.moonlight_status_waking else statusLabel(entry.status)
+                    )
                 } else {
                     stringResource(R.string.moonlight_game_subtitle, entry.hostName)
                 },
@@ -236,13 +248,34 @@ private fun MoonlightMenu(
 }
 
 @Composable
-private fun MoonlightEntryDialog(dialog: MoonlightDialog, onDismiss: () -> Unit, onSubmit: (String) -> Unit) {
-    val isPc = dialog == MoonlightDialog.ADD_PC
+private fun MoonlightEntryDialog(
+    dialog: MoonlightDialog,
+    initialText: String,
+    onDismiss: () -> Unit,
+    onSubmit: (String) -> Unit
+) {
+    val (title, label, confirm) = when (dialog) {
+        MoonlightDialog.ADD_PC -> Triple(
+            R.string.moonlight_action_add_pc, R.string.moonlight_add_pc_label, R.string.moonlight_dialog_confirm
+        )
+        MoonlightDialog.ADD_GAME -> Triple(
+            R.string.moonlight_menu_add_game, R.string.moonlight_add_game_label, R.string.moonlight_dialog_confirm
+        )
+        MoonlightDialog.HOME_ASSISTANT_URL -> Triple(
+            R.string.moonlight_wake_url_title, R.string.moonlight_wake_url_label, R.string.moonlight_wake_next
+        )
+        MoonlightDialog.HOME_ASSISTANT_TOKEN -> Triple(
+            R.string.moonlight_wake_token_title, R.string.moonlight_wake_token_label, R.string.moonlight_wake_next
+        )
+        MoonlightDialog.WAKE_ENTITY -> Triple(
+            R.string.moonlight_wake_entity_title, R.string.moonlight_wake_entity_label, R.string.moonlight_wake_save
+        )
+    }
     CollectionNameDialog(
-        title = stringResource(if (isPc) R.string.moonlight_action_add_pc else R.string.moonlight_menu_add_game),
-        label = stringResource(if (isPc) R.string.moonlight_add_pc_label else R.string.moonlight_add_game_label),
-        confirmLabel = stringResource(R.string.moonlight_dialog_confirm),
-        initialName = "",
+        title = stringResource(title),
+        label = stringResource(label),
+        confirmLabel = stringResource(confirm),
+        initialName = initialText,
         gamepadInput = true,
         onDismiss = onDismiss,
         onSubmit = onSubmit
@@ -258,6 +291,8 @@ private fun statusLabel(status: MoonlightHostStatus): Int = when (status) {
 
 private fun menuLabel(item: MoonlightMenuItem, isGame: Boolean): Int = when (item) {
     MoonlightMenuItem.OPEN -> if (isGame) R.string.moonlight_menu_play else R.string.moonlight_menu_open
+    MoonlightMenuItem.WAKE -> R.string.moonlight_menu_wake
+    MoonlightMenuItem.SET_UP_WAKE -> R.string.moonlight_menu_set_up_wake
     MoonlightMenuItem.PAIR -> R.string.moonlight_menu_pair
     MoonlightMenuItem.ADD_GAME -> R.string.moonlight_menu_add_game
     MoonlightMenuItem.REMOVE -> R.string.moonlight_menu_remove
@@ -265,6 +300,8 @@ private fun menuLabel(item: MoonlightMenuItem, isGame: Boolean): Int = when (ite
 
 private fun menuIcon(item: MoonlightMenuItem): ImageVector = when (item) {
     MoonlightMenuItem.OPEN -> Icons.Default.PlayArrow
+    MoonlightMenuItem.WAKE -> Icons.Default.PowerSettingsNew
+    MoonlightMenuItem.SET_UP_WAKE -> Icons.Default.Settings
     MoonlightMenuItem.PAIR -> Icons.Default.Link
     MoonlightMenuItem.ADD_GAME -> Icons.Default.Add
     MoonlightMenuItem.REMOVE -> Icons.Default.Delete

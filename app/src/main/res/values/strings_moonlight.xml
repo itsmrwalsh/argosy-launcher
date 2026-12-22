@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">Remove</string>
     <string name="moonlight_game_subtitle">On %1$s</string>
     <string name="moonlight_launch_failed">Could not open Moonlight</string>
+    <string name="moonlight_status_waking">Waking</string>
+    <string name="moonlight_menu_wake">Wake PC</string>
+    <string name="moonlight_menu_set_up_wake">Set up wake</string>
+    <string name="moonlight_wake_url_title">Home Assistant address</string>
+    <string name="moonlight_wake_url_label">Address, such as homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Home Assistant token</string>
+    <string name="moonlight_wake_token_label">Long-lived access token. Leave empty to keep the saved one</string>
+    <string name="moonlight_wake_entity_title">Wake entity</string>
+    <string name="moonlight_wake_entity_label">Entity that powers on this PC, such as button.pc_wake</string>
+    <string name="moonlight_wake_next">Next</string>
+    <string name="moonlight_wake_save">Save</string>
+    <string name="moonlight_wake_saved">This PC now wakes through Home Assistant</string>
+    <string name="moonlight_wake_not_set_up">Set up wake for this PC first</string>
+    <string name="moonlight_wake_home_assistant_failed">Home Assistant did not accept the wake request</string>
+    <string name="moonlight_wake_timed_out">The PC did not come online in time</string>
+    <string name="moonlight_wake_url_invalid">That is not a Home Assistant address</string>
+    <string name="moonlight_wake_token_missing">A Home Assistant token is needed</string>
+    <string name="moonlight_wake_entity_invalid">An entity looks like button.pc_wake</string>
 </resources>

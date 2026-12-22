@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">移除</string>
     <string name="moonlight_game_subtitle">在 %1$s 上</string>
     <string name="moonlight_launch_failed">无法打开 Moonlight</string>
+    <string name="moonlight_status_waking">正在唤醒</string>
+    <string name="moonlight_menu_wake">唤醒电脑</string>
+    <string name="moonlight_menu_set_up_wake">设置唤醒</string>
+    <string name="moonlight_wake_url_title">Home Assistant 地址</string>
+    <string name="moonlight_wake_url_label">地址，例如 homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Home Assistant 令牌</string>
+    <string name="moonlight_wake_token_label">长期访问令牌。留空则保留已保存的令牌</string>
+    <string name="moonlight_wake_entity_title">唤醒实体</string>
+    <string name="moonlight_wake_entity_label">用于开启这台电脑的实体，例如 button.pc_wake</string>
+    <string name="moonlight_wake_next">下一步</string>
+    <string name="moonlight_wake_save">保存</string>
+    <string name="moonlight_wake_saved">这台电脑现在通过 Home Assistant 唤醒</string>
+    <string name="moonlight_wake_not_set_up">请先为这台电脑设置唤醒</string>
+    <string name="moonlight_wake_home_assistant_failed">Home Assistant 未接受唤醒请求</string>
+    <string name="moonlight_wake_timed_out">电脑未能及时上线</string>
+    <string name="moonlight_wake_url_invalid">这不是 Home Assistant 地址</string>
+    <string name="moonlight_wake_token_missing">需要 Home Assistant 令牌</string>
+    <string name="moonlight_wake_entity_invalid">实体的格式类似 button.pc_wake</string>
 </resources>

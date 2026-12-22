@@ -52,3 +52,4 @@ jobs:
           --tests 'com.nendo.argosy.libretro.frame.*'
           --tests 'com.nendo.argosy.ui.screens.start.*'
           --tests 'com.nendo.argosy.ui.components.PlatformBadgeContrastTest'
+          --tests 'com.nendo.argosy.ui.screens.moonlight.*'

@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">Remover</string>
     <string name="moonlight_game_subtitle">Em %1$s</string>
     <string name="moonlight_launch_failed">Não foi possível abrir o Moonlight</string>
+    <string name="moonlight_status_waking">Ligando</string>
+    <string name="moonlight_menu_wake">Ligar PC</string>
+    <string name="moonlight_menu_set_up_wake">Configurar ligar</string>
+    <string name="moonlight_wake_url_title">Endereço do Home Assistant</string>
+    <string name="moonlight_wake_url_label">Endereço, como homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Token do Home Assistant</string>
+    <string name="moonlight_wake_token_label">Token de acesso de longa duração. Deixe vazio para manter o salvo</string>
+    <string name="moonlight_wake_entity_title">Entidade para ligar</string>
+    <string name="moonlight_wake_entity_label">Entidade que liga este PC, como button.pc_wake</string>
+    <string name="moonlight_wake_next">Próximo</string>
+    <string name="moonlight_wake_save">Salvar</string>
+    <string name="moonlight_wake_saved">Este PC agora liga pelo Home Assistant</string>
+    <string name="moonlight_wake_not_set_up">Configure primeiro como ligar este PC</string>
+    <string name="moonlight_wake_home_assistant_failed">O Home Assistant não aceitou o pedido para ligar</string>
+    <string name="moonlight_wake_timed_out">O PC não ficou online a tempo</string>
+    <string name="moonlight_wake_url_invalid">Esse não é um endereço do Home Assistant</string>
+    <string name="moonlight_wake_token_missing">É preciso um token do Home Assistant</string>
+    <string name="moonlight_wake_entity_invalid">Uma entidade tem a forma button.pc_wake</string>
 </resources>

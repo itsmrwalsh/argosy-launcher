@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">हटाएँ</string>
     <string name="moonlight_game_subtitle">%1$s पर</string>
     <string name="moonlight_launch_failed">Moonlight नहीं खुल सका</string>
+    <string name="moonlight_status_waking">जगाया जा रहा है</string>
+    <string name="moonlight_menu_wake">PC जगाएँ</string>
+    <string name="moonlight_menu_set_up_wake">जगाना सेट करें</string>
+    <string name="moonlight_wake_url_title">Home Assistant पता</string>
+    <string name="moonlight_wake_url_label">पता, जैसे homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Home Assistant टोकन</string>
+    <string name="moonlight_wake_token_label">लंबे समय वाला एक्सेस टोकन। सहेजा हुआ रखने के लिए खाली छोड़ें</string>
+    <string name="moonlight_wake_entity_title">जगाने वाली एंटिटी</string>
+    <string name="moonlight_wake_entity_label">वह एंटिटी जो यह PC चालू करती है, जैसे button.pc_wake</string>
+    <string name="moonlight_wake_next">आगे</string>
+    <string name="moonlight_wake_save">सहेजें</string>
+    <string name="moonlight_wake_saved">यह PC अब Home Assistant से जागता है</string>
+    <string name="moonlight_wake_not_set_up">पहले इस PC के लिए जगाना सेट करें</string>
+    <string name="moonlight_wake_home_assistant_failed">Home Assistant ने जगाने का अनुरोध स्वीकार नहीं किया</string>
+    <string name="moonlight_wake_timed_out">PC समय पर ऑनलाइन नहीं हुआ</string>
+    <string name="moonlight_wake_url_invalid">यह Home Assistant का पता नहीं है</string>
+    <string name="moonlight_wake_token_missing">Home Assistant टोकन चाहिए</string>
+    <string name="moonlight_wake_entity_invalid">एंटिटी button.pc_wake जैसी दिखती है</string>
 </resources>

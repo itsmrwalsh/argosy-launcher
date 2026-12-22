@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">Retirer</string>
     <string name="moonlight_game_subtitle">Sur %1$s</string>
     <string name="moonlight_launch_failed">Impossible d\'ouvrir Moonlight</string>
+    <string name="moonlight_status_waking">Réveil en cours</string>
+    <string name="moonlight_menu_wake">Réveiller le PC</string>
+    <string name="moonlight_menu_set_up_wake">Configurer le réveil</string>
+    <string name="moonlight_wake_url_title">Adresse de Home Assistant</string>
+    <string name="moonlight_wake_url_label">Adresse, par exemple homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Jeton Home Assistant</string>
+    <string name="moonlight_wake_token_label">Jeton d’accès longue durée. Laissez vide pour garder celui enregistré</string>
+    <string name="moonlight_wake_entity_title">Entité de réveil</string>
+    <string name="moonlight_wake_entity_label">Entité qui allume ce PC, par exemple button.pc_wake</string>
+    <string name="moonlight_wake_next">Suivant</string>
+    <string name="moonlight_wake_save">Enregistrer</string>
+    <string name="moonlight_wake_saved">Ce PC se réveille désormais via Home Assistant</string>
+    <string name="moonlight_wake_not_set_up">Configurez d’abord le réveil de ce PC</string>
+    <string name="moonlight_wake_home_assistant_failed">Home Assistant n’a pas accepté la demande de réveil</string>
+    <string name="moonlight_wake_timed_out">Le PC n’est pas apparu en ligne à temps</string>
+    <string name="moonlight_wake_url_invalid">Ce n’est pas une adresse Home Assistant</string>
+    <string name="moonlight_wake_token_missing">Un jeton Home Assistant est nécessaire</string>
+    <string name="moonlight_wake_entity_invalid">Une entité ressemble à button.pc_wake</string>
 </resources>

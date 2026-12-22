@@ -21,4 +21,22 @@
     <string name="moonlight_menu_remove">Удалить</string>
     <string name="moonlight_game_subtitle">На %1$s</string>
     <string name="moonlight_launch_failed">Не удалось открыть Moonlight</string>
+    <string name="moonlight_status_waking">Пробуждение</string>
+    <string name="moonlight_menu_wake">Разбудить ПК</string>
+    <string name="moonlight_menu_set_up_wake">Настроить пробуждение</string>
+    <string name="moonlight_wake_url_title">Адрес Home Assistant</string>
+    <string name="moonlight_wake_url_label">Адрес, например homeassistant.local:8123</string>
+    <string name="moonlight_wake_token_title">Токен Home Assistant</string>
+    <string name="moonlight_wake_token_label">Долгосрочный токен доступа. Оставьте пустым, чтобы сохранить текущий</string>
+    <string name="moonlight_wake_entity_title">Сущность пробуждения</string>
+    <string name="moonlight_wake_entity_label">Сущность, которая включает этот ПК, например button.pc_wake</string>
+    <string name="moonlight_wake_next">Далее</string>
+    <string name="moonlight_wake_save">Сохранить</string>
+    <string name="moonlight_wake_saved">Теперь этот ПК пробуждается через Home Assistant</string>
+    <string name="moonlight_wake_not_set_up">Сначала настройте пробуждение для этого ПК</string>
+    <string name="moonlight_wake_home_assistant_failed">Home Assistant не принял запрос на пробуждение</string>
+    <string name="moonlight_wake_timed_out">ПК не вышел в сеть вовремя</string>
+    <string name="moonlight_wake_url_invalid">Это не адрес Home Assistant</string>
+    <string name="moonlight_wake_token_missing">Нужен токен Home Assistant</string>
+    <string name="moonlight_wake_entity_invalid">Сущность выглядит как button.pc_wake</string>
 </resources>
