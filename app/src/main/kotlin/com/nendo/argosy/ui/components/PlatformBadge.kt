@@ -42,7 +42,9 @@ import coil.compose.AsyncImage
 import com.nendo.argosy.data.preferences.BoxArtBorderStyle
 import com.nendo.argosy.data.preferences.PlatformIndicatorContent
 import com.nendo.argosy.data.preferences.SystemIconPosition
+import com.nendo.argosy.ui.theme.LocalArgosyTheme
 import com.nendo.argosy.ui.theme.LocalBoxArtStyle
+import com.nendo.argosy.ui.theme.contrastRatio
 
 private val BASE_WIDTH_DP = 150.dp
 private val BASE_FONT_SIZE_SP = 11.sp
@@ -145,7 +147,11 @@ fun PlatformBadge(
         boxArtStyle.borderStyle != BoxArtBorderStyle.SOLID -> Color.Black.copy(alpha = 0.6f)
         else -> MaterialTheme.colorScheme.primary
     }
-    val textColor = Color.White
+    val textColor = if (badgeColor.alpha == 1f) {
+        readableBadgeText(badgeColor, LocalArgosyTheme.current.onAccent)
+    } else {
+        Color.White
+    }
     val borderOffset = if (isFocused) boxArtStyle.borderThicknessDp else 0.dp
     val isExtremeCase = isFocused && boxArtStyle.borderThicknessDp >= 4.dp && userPadding <= 1.dp
     val earSize = if (isExtremeCase) outerCornerRadius - boxArtStyle.borderThicknessDp / 2 else outerCornerRadius
@@ -324,6 +330,9 @@ private fun Modifier.vertical(): Modifier = layout { measurable, constraints ->
         )
     }
 }
+
+internal fun readableBadgeText(fill: Color, dark: Color): Color =
+    if (contrastRatio(Color.White, fill) >= contrastRatio(dark, fill)) Color.White else dark
 
 fun platformBadgeLabel(platformSlug: String, fallback: String): String =
     (com.nendo.argosy.data.platform.PlatformDefinitions.getBySlug(platformSlug)?.shortName ?: fallback)
